@@ -13,6 +13,7 @@ Live at [dapahq.com](https://dapahq.com) once deployed.
 | `work/ironline-builders.html` | Sample site for a general contractor |
 | `work/velvet-and-vine.html` | Sample site for a hair salon |
 | `work/conch-and-coal.html` | Sample site for a Bahamian restaurant |
+| `clients/deluxe-2-restaurant/` | Deluxe #2 Restaurant & Grill preview (North Lauderdale). Green version (`index.html`, `order.html`) and white version (`index-light.html`, `order-light.html`) for the owner to compare. Unlisted, `noindex`, blocked in robots.txt; the order flow is a demo and sends nothing. |
 | `clients/pearl-of-the-island/` | Pearl of the Island client site (first customer). Not linked from the portfolio yet; hidden from search until the owner approves. |
 | `brand/business-cards.html` | Dapa Holdings business cards, front and back (open in a browser; print-ready at 3.5 × 2 in) |
 | `css/site.css` | Shared fixes (focus rings, phone headings). Page styles are inline in each file. |
@@ -46,6 +47,7 @@ Netlify, Vercel or Cloudflare Pages also work: import the repo, no build command
 - [ ] Pearl of the Island: get the Margate/Hollywood Uber Eats and DoorDash store links, confirm social links and hours, get owner sign-off and the original logo file
 - [ ] Then move Pearl to its own domain, remove its `noindex` tag, and add it to the portfolio
 - [ ] Business cards: add 0.125 in bleed before printing
+- [ ] Deluxe #2: confirm hours (four different versions online), Espageti Ayisyen price, current owner's preferred reviews; once claimed, connect real online ordering, move to its own domain, remove `noindex` and the preview banner
 
 ## Photo credits
 
