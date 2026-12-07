@@ -41,7 +41,6 @@ Netlify, Vercel or Cloudflare Pages also work: import the repo, no build command
 
 ## Still to do
 
-- [ ] Set package prices (currently "Ask for a quote" on the home page)
 - [ ] Replace the "KS" initials block in the About section with a headshot
 - [ ] Set up the `info@dapahq.com` inbox (Google Workspace or Microsoft 365)
 - [ ] Pearl of the Island: get the Margate/Hollywood Uber Eats and DoorDash store links, confirm social links and hours, get owner sign-off and the original logo file
