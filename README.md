@@ -13,6 +13,8 @@ Live at [dapahq.com](https://dapahq.com) once deployed.
 | `work/ironline-builders.html` | Sample site for a general contractor |
 | `work/velvet-and-vine.html` | Sample site for a hair salon |
 | `work/conch-and-coal.html` | Sample site for a Bahamian restaurant |
+| `clients/pearl-of-the-island/` | Pearl of the Island client site (first customer). Not linked from the portfolio yet; hidden from search until the owner approves. |
+| `brand/business-cards.html` | Dapa Holdings business cards, front and back (open in a browser; print-ready at 3.5 × 2 in) |
 | `css/site.css` | Shared fixes (focus rings, phone headings). Page styles are inline in each file. |
 | `images/` | Icons, logo mark, share image, portfolio screenshots, sample photos |
 | `CNAME`, `.nojekyll` | GitHub Pages setup for dapahq.com |
@@ -42,7 +44,9 @@ Netlify, Vercel or Cloudflare Pages also work: import the repo, no build command
 - [ ] Set package prices (currently "Ask for a quote" on the home page)
 - [ ] Replace the "KS" initials block in the About section with a headshot
 - [ ] Set up the `info@dapahq.com` inbox (Google Workspace or Microsoft 365)
-- [ ] Add Pearl of the Island to the portfolio once the owner approves the site
+- [ ] Pearl of the Island: get the Margate/Hollywood Uber Eats and DoorDash store links, confirm social links and hours, get owner sign-off and the original logo file
+- [ ] Then move Pearl to its own domain, remove its `noindex` tag, and add it to the portfolio
+- [ ] Business cards: add 0.125 in bleed before printing
 
 ## Photo credits
 

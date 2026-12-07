@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /clients/
+Disallow: /brand/
 
 Sitemap: https://dapahq.com/sitemap.xml
