@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
 <link rel="icon" href="images/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/icon-180.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body data-page="locations">
 <main id="main">
@@ -30,7 +30,7 @@
     </div>
   </section>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 <script>
   $("#locGrid").innerHTML = LOCATIONS.map(l => `<div id="${l.id}">${locationCard(l, true)}</div>`).join("");
   $("#oakland-park .loc").insertAdjacentHTML("beforeend", `<div class="delivery"><span class="muted" style="font-size:.8rem">Delivery:</span><a class="btn btn-ghost btn-sm" href="${SITE.uberEatsUrl}" target="_blank" rel="noopener">Uber Eats</a><a class="btn btn-ghost btn-sm" href="${SITE.doordashUrl}" target="_blank" rel="noopener">DoorDash</a></div>`);

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
 <link rel="icon" href="images/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/icon-180.png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body data-page="home">
 <main id="main">
@@ -82,9 +82,9 @@
       <div class="reel">
         <div class="reel-frame" id="reelFrame"></div>
         <div>
-          <span class="eyebrow">On Facebook</span>
-          <h2 style="margin-top:12px">See the Sizzle in Real Time</h2>
-          <p class="muted">Griot hitting the fryer, oxtail coming out of the pot, Friday-night fritay lines out the door. Follow along for daily specials and lounge nights.</p>
+          <span class="eyebrow" id="reelEyebrow">On Facebook</span>
+          <h2 style="margin-top:12px" id="reelTitle">See the Sizzle in Real Time</h2>
+          <p class="muted" id="reelText">Griot hitting the fryer, oxtail coming out of the pot, Friday-night fritay lines out the door. Follow along for daily specials and lounge nights.</p>
           <div class="chips">
             <a class="btn btn-primary" id="fbFollow" target="_blank" rel="noopener">Follow on Facebook</a>
             <a class="btn btn-ghost" href="menu.html">Order What You See</a>
@@ -150,7 +150,7 @@
   </section>
 </main>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 <script>
   $("#heroMedia").innerHTML = media(MEDIA.hero, "Fried snapper, fritay, griot and tropical cocktails with orchids", "", MEDIA.heroFallback);
   $("#eventGrid").innerHTML = EVENTS.map(eventCard).join("");
@@ -161,8 +161,16 @@
   $("#locGrid").innerHTML = LOCATIONS.map(l => locationCard(l)).join("");
   $("#fbFollow").href = $("#fbGallery").href = SITE.facebookUrl;
 
-  // Facebook reel: embeds when SITE.facebookReelUrl is set
-  $("#reelFrame").innerHTML = SITE.facebookReelUrl
+  // Reel: Instagram (SITE.reelUrl) or Facebook (SITE.facebookReelUrl)
+  const reel = SITE.reelUrl || "";
+  if (/instagram\.com/.test(reel)) {
+    $("#reelFrame").classList.add("ig");
+    $("#reelFrame").innerHTML = `<iframe title="${esc(SITE.reelTitle || "Pearl of the Island on Instagram")}" src="${esc(reel.replace(/\/?(\?.*)?$/, "/") + "embed/")}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;
+    $("#reelEyebrow").textContent = "On Instagram";
+    if (SITE.reelTitle) $("#reelTitle").textContent = SITE.reelTitle;
+    if (SITE.reelText) $("#reelText").textContent = SITE.reelText;
+    $("#fbFollow").textContent = "Watch on Instagram"; $("#fbFollow").href = reel;
+  } else $("#reelFrame").innerHTML = SITE.facebookReelUrl
     ? `<iframe title="Pearl of the Island on Facebook" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(SITE.facebookReelUrl)}&show_text=false" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`
     : `<div class="reel-placeholder"><div><div class="play">▶</div><strong>Promo reel</strong><br><small style="opacity:.75">Add the reel link in app.js</small></div></div>`;
 

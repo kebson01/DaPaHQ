@@ -15,8 +15,11 @@ const SITE = {
   orderUrl: "menu.html",
   facebookUrl: "https://www.facebook.com/pearloftheislandcaribbeancuisine",
   instagramUrl: "https://www.instagram.com/",        // TODO: restaurant's Instagram
-  // Paste the Facebook reel's URL here to embed it on Home (e.g. https://www.facebook.com/reel/123...)
+  // Reel shown on Home. Paste a Facebook or Instagram reel link. Leave "" to show a placeholder.
   facebookReelUrl: "",
+  reelUrl: "https://www.instagram.com/reel/DcYpA8iB0Nx/",
+  reelTitle: "Seafood Bouyon Night",
+  reelText: "Snow crab, fish and dumplings in herb broth, every Monday from 7 PM to 12 AM in Oakland Park. Call 954-289-8974 for take-out.",
   logo: "images/logo.webp",            // Pearl of the Island wordmark
   taxRate: 0.07,
   nightStartsAt: 18, // 6:00 PM
