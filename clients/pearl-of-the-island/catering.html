@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catering & Fritay — Pearl of the Island</title>
+<meta name="claude:search" content="Catering and events page for a Haitian restaurant and lounge: fritay sharing platters, party tray packages, a weekly lineup of DJ and food-special nights, VIP table prices and a catering quote request form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="icon" href="images/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="catering">
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow pink">Events · Party Trays · Fritay</span>
+        <h1>Sharable Fritay &amp; Haitian Event Catering.</h1>
+        <p class="lead">From Friday-night fritay boards to 100-guest celebrations, we cook it, pack it hot and set it up so you can enjoy the party.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#quote">Request a Quote</a>
+          <a class="btn btn-ghost" href="#packages">View Packages</a>
+        </div>
+      </div>
+      <div class="hero-media" id="heroMedia"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Every Friday</span><h2 style="margin-top:12px">Friday Fritay Sharing Platters</h2></div>
+        <p class="muted">Griot, tasso, akra, marinad, bannann peze and plenty of pikliz. Order ahead for Friday pickup.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card"><div class="body">
+          <span class="tag">Serves 2–3</span>
+          <div class="row" style="margin-top:6px"><h3>Fritay for Two</h3><span class="price">$36.99</span></div>
+          <p class="muted" style="font-size:.9rem">Griot or tasso, 6 akra, 6 marinad, bannann peze, pikliz.</p>
+          <button class="btn btn-primary btn-sm" data-add="fritay-duo">Add to order</button>
+        </div></article>
+        <article class="card"><div class="body">
+          <span class="tag">Serves 4–6</span>
+          <div class="row" style="margin-top:6px"><h3>Kokèt Fritay</h3><span class="price">$79</span></div>
+          <p class="muted" style="font-size:.9rem">Griot and tasso, 12 akra, 12 marinad, double plantains, pikliz.</p>
+          <a class="btn btn-ghost btn-sm" href="#quote">Pre-order</a>
+        </div></article>
+        <article class="card"><div class="body">
+          <span class="tag">Serves 8–10</span>
+          <div class="row" style="margin-top:6px"><h3>Fête Fritay Board</h3><span class="price">$149</span></div>
+          <p class="muted" style="font-size:.9rem">Griot, tasso &amp; fried chicken, 24 akra, 24 marinad, plantains, pikliz.</p>
+          <a class="btn btn-ghost btn-sm" href="#quote">Pre-order</a>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="packages" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow pink">Events</span><h2 style="margin-top:12px">Party Trays &amp; Event Packages</h2></div>
+        <p class="muted">Half and full trays of every entrée and side are available à la carte. Ask about delivery and setup.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card tier"><span class="tag">Up to 20 guests</span><h3 style="margin-top:6px">Island Family Table</h3><div class="big">$249</div>
+          <ul><li>1 full tray of griot or poulet creole</li><li>1 full tray of diri djon djon or rice &amp; beans</li><li>Bannann peze &amp; pikliz</li><li>Plates, napkins &amp; utensils</li></ul>
+          <a class="btn btn-ghost btn-block" href="#quote" data-pkg="Island Family Table">Choose package</a></article>
+        <article class="card tier featured"><span class="tag">Most popular · up to 40</span><h3 style="margin-top:6px">Celebration Feast</h3><div class="big">$499</div>
+          <ul><li>2 entrées: griot, oxtail or legumes</li><li>2 sides plus fritay add-ons</li><li>Fresh juice dispenser (grenadia or korosol)</li><li>Chafing setup included</li></ul>
+          <a class="btn btn-primary btn-block" href="#quote" data-pkg="Celebration Feast">Choose package</a></article>
+        <article class="card tier"><span class="tag">50+ guests</span><h3 style="margin-top:6px">Grand Pearl Spread</h3><div class="big">$899+</div>
+          <ul><li>3 entrées incl. seafood legumes</li><li>Fritay station &amp; sides</li><li>On-site attendant &amp; full setup</li><li>Custom menu consultation</li></ul>
+          <a class="btn btn-ghost btn-block" href="#quote" data-pkg="Grand Pearl Spread">Choose package</a></article>
+      </div>
+      <p class="muted" style="font-size:.78rem;margin-top:14px">Package prices are sample figures. Final quotes depend on guest count, menu and delivery distance.</p>
+    </div>
+  </section>
+
+  <section class="section" id="events" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow">Weekly lineup</span><h2 style="margin-top:12px">Events &amp; Party Nights</h2></div>
+        <p class="muted">Free-admission nights every week in Hollywood and Palm Beach, Seafood Bouyon Mondays in Oakland Park, and Sunday brunch in Palm Beach.</p>
+      </div>
+      <div class="grid grid-3" id="eventGrid"></div>
+      <p class="muted events-note" id="eventsNote"></p>
+    </div>
+  </section>
+
+  <section class="section" id="vip" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div><span class="eyebrow pink">Hollywood lounge</span><h2 style="margin-top:12px">VIP Table Packages</h2></div>
+        <p class="muted">Prices from our Kompa Madness party night. They include tickets, skip-the-line, service charges, taxes, chasers and seating for your guests. Packages can change by event, so text to confirm.</p>
+      </div>
+      <table class="vip-table" id="vipTable"></table>
+      <div class="chips" style="margin-top:18px">
+        <a class="btn btn-primary" href="sms:9542254311">Text 954-225-4311 for VIP &amp; birthdays</a>
+        <a class="btn btn-ghost" href="#quote" data-pkg="VIP Lounge Table (Hollywood)">Request by form</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="quote" style="padding-top:0">
+    <div class="wrap">
+      <form class="form" id="quoteForm" novalidate>
+        <h2>Request a Catering Quote</h2>
+        <p class="muted">Tell us about your event and the kitchen nearest you will reply within one business day.</p>
+        <div class="fields">
+          <label>Full name<input name="name" required autocomplete="name"></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
+          <label>Email<input name="email" type="email" required autocomplete="email"></label>
+          <label>Event date<input name="date" type="date" required></label>
+          <label>Guest count<input name="guests" type="number" min="5" value="25"></label>
+          <label>Package<select name="pkg" id="pkgSel"><option>Not sure yet</option><option>Fritay Platter</option><option>Island Family Table</option><option>Celebration Feast</option><option>Grand Pearl Spread</option><option>VIP Lounge Table (Hollywood)</option></select></label>
+          <label>Nearest kitchen<select name="loc" id="locSel"></select></label>
+          <label>Service<select name="svc"><option>Pickup</option><option>Delivery</option><option>Delivery + setup</option></select></label>
+          <label class="full">Event details<textarea name="notes" rows="4" placeholder="Occasion, favorite dishes, dietary needs…"></textarea></label>
+        </div>
+        <button class="btn btn-primary" style="margin-top:18px" type="submit">Send Request</button>
+        <p class="form-note muted" id="formNote" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+  $("#heroMedia").innerHTML = media(MEDIA.catering, "Catering buffet with chafing trays and tropical flowers");
+  $("#locSel").innerHTML = LOCATIONS.map(l => `<option>${l.name}</option>`).join("");
+  $("#eventGrid").innerHTML = EVENTS.map(eventCard).join("");
+  $("#eventsNote").textContent = EVENTS_NOTE;
+  $("#vipTable").innerHTML = `<thead><tr><th>Table</th><th>Guests</th><th>Includes</th><th style="text-align:right">Price</th></tr></thead><tbody>` +
+    VIP_PACKAGES.map(v => `<tr class="${v.featured ? "featured" : ""}"><td>${esc(v.name)}</td><td>${v.people} people</td><td>${esc(v.details)}</td><td class="price">$${v.price.toLocaleString()}</td></tr>`).join("") + `</tbody>`;
+  $$("[data-pkg]").forEach(a => a.addEventListener("click", () => { $("#pkgSel").value = a.dataset.pkg; }));
+  $("#quoteForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target;
+    if (!f.checkValidity()) { $("#formNote").textContent = "Please fill in your name, phone, email and event date."; f.reportValidity(); return; }
+    // Demo only: connect to your form handler / email service here.
+    $("#formNote").textContent = `Thanks, ${f.name.value.split(" ")[0]}! Your request for ${f.guests.value} guests has been noted (demo — not sent).`;
+    f.reset();
+  });
+</script>
+</body>
+</html>

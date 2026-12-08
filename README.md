@@ -14,7 +14,8 @@ Live at [dapahq.com](https://dapahq.com) once deployed.
 | `work/velvet-and-vine.html` | Sample site for a hair salon |
 | `work/conch-and-coal.html` | Sample site for a Bahamian restaurant |
 | `clients/deluxe-2-restaurant/` | Deluxe #2 Restaurant & Grill preview (North Lauderdale). Green version (`index.html`, `order.html`) and white version (`index-light.html`, `order-light.html`) for the owner to compare. Unlisted, `noindex`, blocked in robots.txt; the order flow is a demo and sends nothing. |
-| `clients/pearl-of-the-island/` | Pearl of the Island client site (first customer). Not linked from the portfolio yet; hidden from search until the owner approves. |
+| `clients/pearl-of-the-island/` | Pearl of the Island client site (first customer): Home, Menu with order bag, Catering & Fritay, Locations; Day/Night theme. Edit content in `app.js`. Shows a "Design preview" banner (`pitch` in `app.js`; set it to `null` to hide). Not linked from the portfolio yet; hidden from search until the owner approves. |
+| `preview/` | Short redirect links sent to owners (e.g. `/preview/deluxe-2-2dti9h/` → Deluxe, `/preview/pearl-of-the-island-aq9kei/` → Pearl). |
 | `brand/business-cards.html` | Dapa Holdings business cards, front and back (open in a browser; print-ready at 3.5 × 2 in) |
 | `css/site.css` | Shared fixes (focus rings, phone headings). Page styles are inline in each file. |
 | `images/` | Icons, logo mark, share image, portfolio screenshots, sample photos |

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locations — Pearl of the Island</title>
+<meta name="claude:search" content="Locations page listing four restaurant kitchens with addresses, phone numbers, hours for each day, an open-now indicator, directions links and delivery partners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="icon" href="images/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="locations">
+<main id="main">
+  <section class="hero" style="padding:52px 0 32px">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div>
+        <span class="eyebrow">Margate · Hollywood · Oakland Park · Palm Beach</span>
+        <h1 style="font-size:clamp(2rem,4vw,3.2rem)">Four Kitchens Across South Florida</h1>
+        <p class="lead">Find the kitchen nearest you, check today's hours, and order ahead for pickup. Hollywood is our Restaurant &amp; Lounge, open until 2 AM on Fritay Friday. Oakland Park serves breakfast from 8 AM, and Palm Beach hosts Sunday brunch. Questions: <a href="mailto:info@pearloftheisland.com">info@pearloftheisland.com</a>.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top:8px">
+    <div class="wrap">
+      <div class="grid grid-2" id="locGrid"></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+<script>
+  $("#locGrid").innerHTML = LOCATIONS.map(l => `<div id="${l.id}">${locationCard(l, true)}</div>`).join("");
+  $("#oakland-park .loc").insertAdjacentHTML("beforeend", `<div class="delivery"><span class="muted" style="font-size:.8rem">Delivery:</span><a class="btn btn-ghost btn-sm" href="${SITE.uberEatsUrl}" target="_blank" rel="noopener">Uber Eats</a><a class="btn btn-ghost btn-sm" href="${SITE.doordashUrl}" target="_blank" rel="noopener">DoorDash</a></div>`);
+</script>
+</body>
+</html>

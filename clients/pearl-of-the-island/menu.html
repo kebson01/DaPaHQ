@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="night">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Menu — Pearl of the Island</title>
+<meta name="claude:search" content="Full restaurant menu with category filters, dish search and an order bag that totals subtotal and tax for pickup. Haitian and Caribbean entrées, fritay platters, soups, sides, juices and cocktails.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+<link rel="icon" href="images/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="menu">
+<main id="main">
+  <section class="hero" style="padding:48px 0 28px">
+    <div class="wrap" style="grid-template-columns:1fr">
+      <div>
+        <span class="eyebrow">Order pickup or dine in</span>
+        <h1 style="font-size:clamp(2rem,4vw,3rem)">Pearl of the Island Menu</h1>
+        <p class="lead">Every plate is seasoned with house epis and finished with pikliz. Build your bag and pick it up at any of our four kitchens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:8px">
+    <div class="wrap menu-layout">
+      <div>
+        <div class="menu-toolbar">
+          <div class="chips" id="catFilters" role="group" aria-label="Menu categories"></div>
+          <input class="search" id="search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+        </div>
+        <div id="menuList"></div>
+        <p id="noResults" class="muted" hidden>No dishes match your search.</p>
+      </div>
+
+      <aside class="bag" id="bag" aria-label="Your order bag">
+        <h3 class="serif">Your Bag <span class="bag-count" style="font-family:Inter">0</span></h3>
+        <label class="muted" style="font-size:.78rem" for="pickupLoc">Pickup kitchen</label>
+        <select id="pickupLoc"></select>
+        <ul class="bag-items" id="bagItems"></ul>
+        <p class="muted" id="bagEmpty" style="font-size:.88rem">Your bag is empty. Add a plate to get started.</p>
+        <div class="totals" id="totals"></div>
+        <button class="btn btn-primary btn-block" id="checkout" style="margin-top:14px">Checkout</button>
+        <p class="muted" style="font-size:.72rem;margin:10px 0 0">Demo checkout: connect your online ordering provider here.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+<script>
+  let activeCat = "all";
+  const cats = [["all", "All"], ...MENU.map(c => [c.cat, c.catName])];
+  $("#catFilters").innerHTML = cats.map(([k, l]) => `<button class="chip" data-cat="${k}" aria-pressed="${k === "all"}">${l}</button>`).join("");
+
+  function renderMenu() {
+    const q = $("#search").value.trim().toLowerCase();
+    let shown = 0;
+    $("#menuList").innerHTML = MENU.filter(c => activeCat === "all" || c.cat === activeCat).map(c => {
+      const items = c.items.filter(i => !q || (i.name + " " + i.desc).toLowerCase().includes(q));
+      shown += items.length;
+      if (!items.length) return "";
+      return `<div class="menu-cat" id="${c.cat}">
+        <h2>${esc(c.catName)} <small>${esc(c.note)}</small></h2>
+        <div class="dish-list">${items.map(i => `
+          <div class="dish">
+            <h3>${esc(i.name)}</h3><span class="price">${money(i.price)}</span>
+            <p>${esc(i.desc)}</p>
+            <span class="meta">${i.tags.includes("signature") ? "★ Signature" : ""}</span>
+            <button class="btn btn-primary btn-sm add" data-add="${i.id}" aria-label="Add ${esc(i.name)}">+ Add</button>
+          </div>`).join("")}</div></div>`;
+    }).join("");
+    $("#noResults").hidden = shown > 0;
+  }
+  $$("#catFilters .chip").forEach(c => c.addEventListener("click", () => {
+    activeCat = c.dataset.cat;
+    $$("#catFilters .chip").forEach(x => x.setAttribute("aria-pressed", String(x === c)));
+    renderMenu();
+  }));
+  $("#search").addEventListener("input", renderMenu);
+
+  // Pickup location (preselect from ?loc=)
+  const params = new URLSearchParams(location.search);
+  $("#pickupLoc").innerHTML = LOCATIONS.map(l => `<option value="${l.id}" ${params.get("loc") === l.id ? "selected" : ""}>${l.name}${isOpen(l) === false ? " (closed now)" : ""}</option>`).join("");
+
+  function renderBag() {
+    const lines = Bag.lines();
+    $("#bagEmpty").hidden = lines.length > 0;
+    $("#bagItems").innerHTML = lines.map(({ item, q }) => `
+      <li><strong>${esc(item.name)}</strong><span>${money(item.price * q)}</span>
+      <span class="qty"><button data-dec="${item.id}" aria-label="Remove one">−</button>${q}<button data-inc="${item.id}" aria-label="Add one">+</button></span></li>`).join("");
+    const sub = lines.reduce((a, l) => a + l.item.price * l.q, 0);
+    const tax = sub * SITE.taxRate;
+    $("#totals").innerHTML = lines.length ? `<div><span>Subtotal</span><span>${money(sub)}</span></div><div><span>Tax (${+(SITE.taxRate * 100).toFixed(2)}%)</span><span>${money(tax)}</span></div><div class="grand"><span>Total</span><span>${money(sub + tax)}</span></div>` : "";
+    $("#checkout").disabled = !lines.length;
+    $("#checkout").style.opacity = lines.length ? 1 : .5;
+  }
+  $("#bagItems").addEventListener("click", e => {
+    const i = e.target.closest("[data-inc]"), d = e.target.closest("[data-dec]");
+    if (i) Bag.change(i.dataset.inc, 1);
+    if (d) Bag.change(d.dataset.dec, -1);
+  });
+  $("#checkout").addEventListener("click", () => {
+    const loc = LOCATIONS.find(l => l.id === $("#pickupLoc").value);
+    toast(`Order ready for pickup at ${loc.name} (demo)`);
+  });
+  document.addEventListener("bag", renderBag);
+  renderMenu(); renderBag();
+</script>
+</body>
+</html>
