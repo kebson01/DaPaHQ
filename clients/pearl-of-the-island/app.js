@@ -98,6 +98,7 @@ const LOCATIONS = [
 /* Weekly lineup, from the restaurant's flyers. */
 const EVENTS = [
   { day: "Monday", title: "Seafood Bouyon Night", where: "Oakland Park", time: "7 PM – 12 AM", img: "assets/flyer-seafood-bouyon.jpg",
+    video: "https://www.instagram.com/reel/DcYpA8iB0Nx/", // plays in a pop-up on the card
     desc: "Snow crab, fish and dumplings in herb broth. Take-out at 954-289-8974, or order on Uber Eats & DoorDash.", cta: ["Call 954-289-8974", "tel:9542898974"] },
   { day: "Tuesday", title: "Pate & Taco Tuesday", where: "Hollywood & Palm Beach", time: "Live music · Free admission", img: "images/flyer-pate-taco-tuesday.jpg",
     desc: "$6 griot or chicken tacos, $7 pate kode, $7 margaritas, $25 hookah.", cta: ["See the menu", "menu.html"] },
@@ -123,8 +124,11 @@ const VIP_PACKAGES = [
 ];
 
 function eventCard(e) {
+  const thumb = e.video
+    ? `<button type="button" class="thumb play-thumb" data-video="${esc(e.video)}" aria-label="Play the ${esc(e.title)} video">${media(e.img, e.title, e.day)}<span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="play-label">Watch the clip</span></button>`
+    : `<div class="thumb">${media(e.img, e.title, e.day)}</div>`;
   return `<article class="card event">
-    <div class="thumb">${media(e.img, e.title, e.day)}</div>
+    ${thumb}
     <div class="body">
       <span class="tag">${esc(e.day)} · ${esc(e.time)}</span>
       <h3 class="serif" style="margin-top:6px">${esc(e.title)}</h3>
@@ -207,6 +211,25 @@ function media(src, label, sub = "", alt2 = "") {
   return `<div class="media"><img src="${esc(src)}" alt="${esc(label)}" loading="lazy" ${alt2 ? `data-alt="${esc(alt2)}"` : ""}></div>`
     .replace('class="media"', `class="media" data-fb="${esc(fb)}"`);
 }
+
+/* Video pop-up for event clips (Instagram reels play in Instagram's own embed). */
+function openVideo(url) {
+  const embed = url.replace(/\/?(\?.*)?$/, "/") + "embed/";
+  let d = $(".video-modal");
+  if (!d) {
+    d = document.createElement("dialog");
+    d.className = "video-modal";
+    d.innerHTML = `<button type="button" class="video-x" aria-label="Close video">×</button><div class="video-frame"></div><a class="video-ig" target="_blank" rel="noopener">Open on Instagram ↗</a>`;
+    document.body.appendChild(d);
+    d.querySelector(".video-x").addEventListener("click", () => d.close());
+    d.addEventListener("click", ev => { if (ev.target === d) d.close(); });
+    d.addEventListener("close", () => { d.querySelector(".video-frame").innerHTML = ""; });
+  }
+  d.querySelector(".video-frame").innerHTML = `<iframe src="${esc(embed)}" title="Event video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen scrolling="no"></iframe>`;
+  d.querySelector(".video-ig").href = url;
+  d.showModal();
+}
+document.addEventListener("click", ev => { const b = ev.target.closest("[data-video]"); if (b) openVideo(b.dataset.video); });
 
 function toast(msg) {
   let t = $(".toast");
